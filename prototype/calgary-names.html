@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calgary: What's in a Name</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--ink:#2a2420;--muted:#7a6e64;--land:#ebe3d4;--water:#7fa9c4;--road:#c2562f;--road2:#d9a441;--card:#fffaf2;--line:#d8ccb9}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--ink:#efe7da;--muted:#a89b8d;--land:#262320;--water:#3f6d8c;--road:#e0774c;--road2:#e3b45a;--card:#2a2623;--line:#3c3631}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:14px 16px 8px}
+header h1{font-size:22px}
+header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font:500 13px Inter,sans-serif;cursor:pointer}
+.chips button.on{background:var(--road);border-color:var(--road);color:#fff}
+</style>
+<header>
+  <h1>Calgary: What's in a Name</h1>
+  <p>Tap a road, river or dot to learn the story behind the name.</p>
+</header>
+<div class="chips" id="chips"></div>
+
+<style>
+.mapwrap{flex:1;min-height:0;position:relative;overflow:hidden}
+svg{width:100%;height:100%;display:block;touch-action:manipulation}
+.road{fill:none;stroke:var(--road);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.road.minor{stroke:var(--road2)}
+.hit{fill:none;stroke:transparent;stroke-width:26;cursor:pointer}
+.river{fill:none;stroke:var(--water);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.lbl{font:600 12px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;pointer-events:none}
+.lbl.w{fill:var(--water);font-style:italic}
+.pin{cursor:pointer}
+.pin circle{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.sel .road,.sel.pin circle{stroke-width:8}
+.sel.pin circle{fill:var(--road);stroke:var(--road)}
+</style>
+<div class="mapwrap"><svg id="map" viewBox="0 0 630 823" preserveAspectRatio="xMidYMid meet"></svg></div>
+
+<style>
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:16px 18px 22px;max-height:62vh;overflow-y:auto;transform:translateY(105%);transition:transform .28s ease}
+.sheet.open{transform:none}
+.sheet .kind{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--road)}
+.sheet h2{font-size:22px;margin:2px 0 8px}
+.sheet p{margin:0 0 10px}
+.sheet .why{border-left:3px solid var(--road2);padding-left:10px;color:var(--muted);font-style:italic}
+.sheet a{color:var(--road);font-size:13px}
+.close{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;color:var(--muted);cursor:pointer}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-live="polite">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div class="kind" id="kind"></div>
+  <h2 id="title"></h2>
+  <p id="story"></p>
+  <p class="why" id="why"></p>
+  <a id="src" href="#" target="_blank" rel="noopener">Source</a>
+</div>
+
+<script>
+// Simple projection: lon/lat -> SVG coords (corrected for latitude ~51°)
+const P=([lon,lat])=>[((lon+114.32)*1400).toFixed(1),((51.22-lat)*2225).toFixed(1)];
+const path=pts=>"M"+pts.map(p=>P(p).join(",")).join(" L");
+
+const rivers=[
+  {name:"Bow River",pts:[[-114.30,51.105],[-114.25,51.095],[-114.20,51.08],[-114.16,51.066],[-114.12,51.057],[-114.08,51.056],[-114.06,51.054],[-114.045,51.046],[-114.04,51.02],[-114.03,50.98],[-114.02,50.94],[-114.01,50.90],[-113.98,50.86]],lab:[-114.22,51.098]},
+  {name:"Elbow River",pts:[[-114.20,50.965],[-114.16,50.975],[-114.12,50.985],[-114.10,51.00],[-114.085,51.02],[-114.07,51.03],[-114.045,51.046]],lab:[-114.105,51.012]}
+];
+
+const stories=[
+ {id:"barlow",kind:"Road",title:"Barlow Trail",road:true,pts:[[-113.995,51.18],[-113.995,51.12],[-113.99,51.06],[-113.985,51.035]],
+  story:"Named for Noel Barlow, a Carseland man who served as the ground crewman to Douglas Bader, the famous RAF fighter ace of the Second World War. The road roughly follows the Fifth Meridian of the Dominion Land Survey, and for decades it was the main way to reach the airport.",
+  why:"A major road named not for a general or a mayor, but for the person who kept someone else's plane flying.",
+  src:"https://en.wikipedia.org/wiki/Barlow_Trail"},
+ {id:"deerfoot",kind:"Road",title:"Deerfoot Trail",road:true,pts:[[-114.005,51.21],[-114.02,51.15],[-114.03,51.10],[-114.045,51.055],[-114.035,51.00],[-114.02,50.95],[-114.0,50.89],[-113.975,50.85]],
+  story:"Opened in 1971 as the Blackfoot Trail and renamed in 1974 to honour Deerfoot (Api-kai-ees), a Siksika long-distance runner of the late 1800s famed for his speed.",
+  why:"Alberta's busiest road honours a man known for running fast. Most drivers on it have no idea.",
+  src:"https://dailyhive.com/calgary/deerfoot-trail-origin-story-calgary"},
+ {id:"crowchild",kind:"Road",title:"Crowchild Trail",road:true,pts:[[-114.13,50.99],[-114.14,51.03],[-114.115,51.05],[-114.11,51.062],[-114.13,51.08],[-114.18,51.12],[-114.24,51.15]],
+  story:"Part of it was once the Morley Trail. In 1971 it was named for David Crowchild, Chief of the Tsuut'ina Nation from 1946 to 1953. On hearing of it, he said: “May this be a symbol of cutting all barriers between all peoples for all times to come.”",
+  why:"A road, framed by the man it honours as something that connects rather than divides.",
+  src:"https://mycalgary.com/?p=134884"},
+ {id:"macleod",kind:"Road",title:"Macleod Trail",road:true,pts:[[-114.062,51.047],[-114.065,51.00],[-114.07,50.95],[-114.07,50.88]],
+  story:"Named for its old destination, Fort Macleod, which was named for Lt.-Col. James Macleod of the North-West Mounted Police. The Blackfoot called him “Bull's Head”, after the buffalo head he hung over his door.",
+  why:"Roads used to be named for where they went. This one quietly records a 19th-century route south.",
+  src:"https://en.wikipedia.org/wiki/James_Macleod"},
+ {id:"shaganappi",kind:"Road & neighbourhood",title:"Shaganappi",road:true,minor:true,pts:[[-114.17,51.07],[-114.165,51.10],[-114.155,51.15]],
+  story:"From a Cree word for a thin rawhide cord. Bison-hide lacings called shaganappi held Red River carts together. The name has been used at Shaganappi Point since around 1870. Oddly, Shaganappi Trail isn't near the Shaganappi neighbourhood south of the river.",
+  why:"An ordinary everyday object of the prairies (a strip of leather) became a place name.",
+  src:"https://en.wikipedia.org/wiki/Shaganappi_Trail"},
+ {id:"glenmore",kind:"Road & reservoir",title:"Glenmore",road:true,minor:true,pts:[[-114.20,50.982],[-114.12,50.976],[-114.06,50.98],[-113.93,50.98]],
+  story:"From Gaelic for “big valley”. Early settler Sam Livingstone gave the name to the land now under the Glenmore Reservoir.",
+  why:"A Scottish description of a prairie valley, now mostly underwater.",
+  src:"https://calgaryguardian.com/?p=3888"},
+ {id:"calgary",kind:"City name",title:"Why “Calgary”?",pin:[-114.045,51.046],
+  story:"In 1876, Inspector Brisebois named the new police post “Fort Brisebois” after himself without asking his superiors. Colonel Macleod suggested “Calgary” instead, after Calgary Bay on Scotland's Isle of Mull. It was sold to Ottawa as Gaelic for “clear running water”. Today it's generally understood to mean “bay farm”.",
+  why:"The city's name came from an office squabble, and the official translation was wrong.",
+  src:"https://www.cbc.ca/lite/story/1.3345967"},
+ {id:"mohkinstsis",kind:"Indigenous name",title:"Mohkínstsis",pin:[-114.04,51.035],
+  story:"The Blackfoot name for this place means “elbow”. It refers to where the Elbow River bends to meet the Bow. In Stoney Nakoda, Tsuut'ina and Cree, the names for the area also mean “elbow”.",
+  why:"Several languages, one observation: this place is defined by a river bend.",
+  src:"https://calgaryunitedway.org/blog/the-indigenous-landscape-of-calgary-and-area/"},
+ {id:"nosehill",kind:"Park",title:"Nose Hill",pin:[-114.11,51.115],
+  story:"No one is sure where the name came from. One legend says a guide told an explorer it looked like his chief's nose. Other people just say it looks like a nose from certain angles. In the 1970s, residents fought to save it from housing development.",
+  why:"Sometimes the honest answer to “why is it called that?” is “we don't really know.”",
+  src:"https://en.wikipedia.org/wiki/Nose_Hill_Park"},
+ {id:"stephen",kind:"Street",title:"Stephen Avenue",pin:[-114.068,51.046],
+  story:"Named for Sir George Stephen, the businessman behind the Canadian Pacific Railway. The railway's arrival in 1883 is what turned a police fort into a city.",
+  why:"Downtown's main walking street honours the money behind the railway.",
+  src:"https://calgaryguardian.com/?p=3888"}
+];
+
+const svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg";
+const el=(t,a,parent=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e};
+el("rect",{x:0,y:0,width:630,height:823,fill:"var(--land)"});
+// Glenmore Reservoir
+const [rx,ry]=P([-114.115,50.982]);el("ellipse",{cx:rx,cy:ry,rx:28,ry:18,fill:"var(--water)"});
+rivers.forEach(r=>{el("path",{d:path(r.pts),class:"river"});const[x,y]=P(r.lab);el("text",{x,y,class:"lbl w"}).textContent=r.name});
+// Airport for orientation
+const [ax,ay]=P([-114.02,51.13]);el("text",{x:+ax-40,y:ay,class:"lbl",fill:"var(--muted)"}).textContent="✈ YYC";
+
+const groups={};
+stories.filter(s=>s.road).forEach(s=>{
+  const g=el("g",{"data-id":s.id});
+  el("path",{d:path(s.pts),class:"road"+(s.minor?" minor":"")},g);
+  el("path",{d:path(s.pts),class:"hit"},g);
+  const mid=s.pts[Math.floor(s.pts.length/2)];const[x,y]=P(mid);
+  el("text",{x:+x+8,y:+y-6,class:"lbl"},g).textContent=s.title.replace(" Trail","");
+  g.addEventListener("click",()=>show(s.id));groups[s.id]=g;
+});
+stories.filter(s=>s.pin).forEach(s=>{
+  const[x,y]=P(s.pin);const g=el("g",{class:"pin","data-id":s.id});
+  el("circle",{cx:x,cy:y,r:8},g);el("circle",{cx:x,cy:y,r:20,fill:"transparent",stroke:"none"},g);
+  el("text",{x:+x+12,y:+y+4,class:"lbl"},g).textContent=s.title;
+  g.addEventListener("click",()=>show(s.id));groups[s.id]=g;
+});
+
+const chips=document.getElementById("chips");
+stories.forEach(s=>{const b=document.createElement("button");b.textContent=s.title;b.dataset.id=s.id;b.onclick=()=>show(s.id);chips.appendChild(b)});
+
+const sheet=document.getElementById("sheet");
+function show(id){
+  const s=stories.find(x=>x.id===id);
+  Object.values(groups).forEach(g=>g.classList.remove("sel"));groups[id].classList.add("sel");
+  chips.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  kind.textContent=s.kind;title.textContent=s.title;story.textContent=s.story;why.textContent=s.why;src.href=s.src;
+  sheet.classList.add("open");
+}
+document.getElementById("close").onclick=()=>{sheet.classList.remove("open");Object.values(groups).forEach(g=>g.classList.remove("sel"));chips.querySelectorAll("button").forEach(b=>b.classList.remove("on"))};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("close").click()});
+</script>
+</body>
+</html>

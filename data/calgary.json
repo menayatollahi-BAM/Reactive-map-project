@@ -1,0 +1,274 @@
+{
+  "city": "Calgary",
+  "region": "Alberta, Canada",
+  "center": [
+    51.045,
+    -114.07
+  ],
+  "entries": [
+    {
+      "id": "barlow",
+      "title": "Barlow Trail",
+      "kind": "Road",
+      "type": "road",
+      "approxPath": [
+        [
+          51.18,
+          -113.995
+        ],
+        [
+          51.12,
+          -113.995
+        ],
+        [
+          51.06,
+          -113.99
+        ],
+        [
+          51.035,
+          -113.985
+        ]
+      ],
+      "osmName": "Barlow Trail",
+      "story": "Named for Noel Barlow, a Carseland man who served as the ground crewman to Douglas Bader, the famous RAF fighter ace of the Second World War. The road roughly follows the Fifth Meridian of the Dominion Land Survey, and for decades it was the main way to reach the airport.",
+      "whyItMatters": "A major road named not for a general or a mayor, but for the person who kept someone else's plane flying.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Barlow_Trail"
+      ]
+    },
+    {
+      "id": "deerfoot",
+      "title": "Deerfoot Trail",
+      "kind": "Road",
+      "type": "road",
+      "approxPath": [
+        [
+          51.21,
+          -114.005
+        ],
+        [
+          51.15,
+          -114.02
+        ],
+        [
+          51.1,
+          -114.03
+        ],
+        [
+          51.055,
+          -114.045
+        ],
+        [
+          51,
+          -114.035
+        ],
+        [
+          50.95,
+          -114.02
+        ],
+        [
+          50.89,
+          -114
+        ],
+        [
+          50.85,
+          -113.975
+        ]
+      ],
+      "osmName": "Deerfoot Trail",
+      "story": "Opened in 1971 as the Blackfoot Trail and renamed in 1974 to honour Deerfoot (Api-kai-ees), a Siksika long-distance runner of the late 1800s famed for his speed.",
+      "whyItMatters": "Alberta's busiest road honours a man known for running fast. Most drivers on it have no idea.",
+      "sources": [
+        "https://dailyhive.com/calgary/deerfoot-trail-origin-story-calgary"
+      ]
+    },
+    {
+      "id": "crowchild",
+      "title": "Crowchild Trail",
+      "kind": "Road",
+      "type": "road",
+      "approxPath": [
+        [
+          50.99,
+          -114.13
+        ],
+        [
+          51.03,
+          -114.14
+        ],
+        [
+          51.05,
+          -114.115
+        ],
+        [
+          51.062,
+          -114.11
+        ],
+        [
+          51.08,
+          -114.13
+        ],
+        [
+          51.12,
+          -114.18
+        ],
+        [
+          51.15,
+          -114.24
+        ]
+      ],
+      "osmName": "Crowchild Trail",
+      "story": "Part of it was once the Morley Trail. In 1971 it was named for David Crowchild, Chief of the Tsuut'ina Nation from 1946 to 1953. On hearing of it, he said: “May this be a symbol of cutting all barriers between all peoples for all times to come.”",
+      "whyItMatters": "A road, framed by the man it honours as something that connects rather than divides.",
+      "sources": [
+        "https://mycalgary.com/?p=134884"
+      ]
+    },
+    {
+      "id": "macleod",
+      "title": "Macleod Trail",
+      "kind": "Road",
+      "type": "road",
+      "approxPath": [
+        [
+          51.047,
+          -114.062
+        ],
+        [
+          51,
+          -114.065
+        ],
+        [
+          50.95,
+          -114.07
+        ],
+        [
+          50.88,
+          -114.07
+        ]
+      ],
+      "osmName": "Macleod Trail",
+      "story": "Named for its old destination, Fort Macleod, which was named for Lt.-Col. James Macleod of the North-West Mounted Police. The Blackfoot called him “Bull's Head”, after the buffalo head he hung over his door.",
+      "whyItMatters": "Roads used to be named for where they went. This one quietly records a 19th-century route south.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/James_Macleod"
+      ]
+    },
+    {
+      "id": "shaganappi",
+      "title": "Shaganappi",
+      "kind": "Road & neighbourhood",
+      "type": "road",
+      "approxPath": [
+        [
+          51.07,
+          -114.17
+        ],
+        [
+          51.1,
+          -114.165
+        ],
+        [
+          51.15,
+          -114.155
+        ]
+      ],
+      "osmName": "Shaganappi Trail",
+      "story": "From a Cree word for a thin rawhide cord. Bison-hide lacings called shaganappi held Red River carts together. The name has been used at Shaganappi Point since around 1870. Oddly, Shaganappi Trail isn't near the Shaganappi neighbourhood south of the river.",
+      "whyItMatters": "An ordinary everyday object of the prairies (a strip of leather) became a place name.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shaganappi_Trail"
+      ]
+    },
+    {
+      "id": "glenmore",
+      "title": "Glenmore",
+      "kind": "Road & reservoir",
+      "type": "road",
+      "approxPath": [
+        [
+          50.982,
+          -114.2
+        ],
+        [
+          50.976,
+          -114.12
+        ],
+        [
+          50.98,
+          -114.06
+        ],
+        [
+          50.98,
+          -113.93
+        ]
+      ],
+      "osmName": "Glenmore Trail",
+      "story": "From Gaelic for “big valley”. Early settler Sam Livingstone gave the name to the land now under the Glenmore Reservoir.",
+      "whyItMatters": "A Scottish description of a prairie valley, now mostly underwater.",
+      "sources": [
+        "https://calgaryguardian.com/?p=3888"
+      ]
+    },
+    {
+      "id": "calgary",
+      "title": "Why “Calgary”?",
+      "kind": "City name",
+      "type": "point",
+      "location": [
+        51.046,
+        -114.045
+      ],
+      "story": "In 1876, Inspector Brisebois named the new police post “Fort Brisebois” after himself without asking his superiors. Colonel Macleod suggested “Calgary” instead, after Calgary Bay on Scotland's Isle of Mull. It was sold to Ottawa as Gaelic for “clear running water”. Today it's generally understood to mean “bay farm”.",
+      "whyItMatters": "The city's name came from an office squabble, and the official translation was wrong.",
+      "sources": [
+        "https://www.cbc.ca/lite/story/1.3345967"
+      ]
+    },
+    {
+      "id": "mohkinstsis",
+      "title": "Mohkínstsis",
+      "kind": "Indigenous name",
+      "type": "point",
+      "location": [
+        51.035,
+        -114.04
+      ],
+      "story": "The Blackfoot name for this place means “elbow”. It refers to where the Elbow River bends to meet the Bow. In Stoney Nakoda, Tsuut'ina and Cree, the names for the area also mean “elbow”.",
+      "whyItMatters": "Several languages, one observation: this place is defined by a river bend.",
+      "sources": [
+        "https://calgaryunitedway.org/blog/the-indigenous-landscape-of-calgary-and-area/"
+      ]
+    },
+    {
+      "id": "nosehill",
+      "title": "Nose Hill",
+      "kind": "Park",
+      "type": "point",
+      "location": [
+        51.115,
+        -114.11
+      ],
+      "story": "No one is sure where the name came from. One legend says a guide told an explorer it looked like his chief's nose. Other people just say it looks like a nose from certain angles. In the 1970s, residents fought to save it from housing development.",
+      "whyItMatters": "Sometimes the honest answer to “why is it called that?” is “we don't really know.”",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nose_Hill_Park"
+      ]
+    },
+    {
+      "id": "stephen",
+      "title": "Stephen Avenue",
+      "kind": "Street",
+      "type": "point",
+      "location": [
+        51.046,
+        -114.068
+      ],
+      "story": "Named for Sir George Stephen, the businessman behind the Canadian Pacific Railway. The railway's arrival in 1883 is what turned a police fort into a city.",
+      "whyItMatters": "Downtown's main walking street honours the money behind the railway.",
+      "sources": [
+        "https://calgaryguardian.com/?p=3888"
+      ]
+    }
+  ]
+}
