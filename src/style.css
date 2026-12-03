@@ -1,0 +1,86 @@
+:root {
+  --bg: #f4efe6; --ink: #2a2420; --muted: #7a6e64; --card: #fffaf2; --line: #d8ccb9;
+  --road: #c2562f; --road2: #d9a441; --sel: #8a2be2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a18; --ink: #efe7da; --muted: #a89b8d; --card: #2a2623; --line: #3c3631;
+    --road: #e0774c; --road2: #e3b45a;
+  }
+  /* Dim the light OSM tiles so they sit with the dark UI. */
+  .leaflet-tile-pane { filter: brightness(.72) contrast(1.1) saturate(.7); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+  display: flex; flex-direction: column;
+}
+h1, h2 { font-family: Fraunces, Georgia, serif; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.top { padding: 14px 16px 4px; }
+.top h1 { font-size: 22px; }
+.top p { margin: 2px 0 8px; color: var(--muted); font-size: 13px; }
+.search input {
+  width: 100%; max-width: 420px; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 14px Inter, sans-serif;
+}
+
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button {
+  flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 5px 11px; font: 500 13px Inter, sans-serif; cursor: pointer;
+}
+.chips button.on { background: var(--road); border-color: var(--road); color: #fff; }
+.chips button[hidden] { display: none; }
+.chips .empty { color: var(--muted); font-size: 13px; padding: 5px 0; }
+
+#map { flex: 1; min-height: 0; background: var(--bg); }
+.leaflet-container { font: 13px Inter, sans-serif; }
+
+/* Map labels */
+.leaflet-tooltip.lbl {
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: 1px 6px; font: 600 12px Inter, sans-serif; box-shadow: none;
+}
+.leaflet-tooltip.lbl::before { display: none; }
+
+/* Bottom sheet */
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+  background: var(--card); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 30px rgba(0,0,0,.18);
+  padding: 16px 18px calc(22px + env(safe-area-inset-bottom));
+  max-height: 50vh; overflow-y: auto;
+  transform: translateY(105%); transition: transform .28s ease;
+}
+.sheet.open { transform: none; }
+@media (min-width: 720px) {
+  .sheet { left: 16px; right: auto; width: 420px; bottom: 16px; border: 1px solid var(--line); border-radius: 18px; }
+  .sheet:not(.open) { transform: translateY(calc(100% + 24px)); }
+}
+.sheet .kind { font: 600 11px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--road); }
+.sheet h2 { font-size: 22px; margin: 2px 32px 8px 0; }
+.sheet p { margin: 0 0 10px; }
+.sheet .why { border-left: 3px solid var(--road2); padding-left: 10px; color: var(--muted); font-style: italic; }
+.sheet .sources { list-style: none; margin: 0; padding: 0; }
+.sheet .sources a { color: var(--road); font-size: 13px; }
+.close {
+  position: absolute; top: 10px; right: 12px; border: 0; background: none;
+  font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer;
+}
+
+/* Map features (CSS overrides Leaflet's stroke/fill attributes so we can use theme vars) */
+.leaflet-interactive.hit { cursor: pointer; }
+path.road-casing { stroke: var(--card); stroke-opacity: .9; stroke-linecap: round; stroke-linejoin: round; }
+path.road { stroke: var(--road); stroke-opacity: .9; stroke-linecap: round; stroke-linejoin: round; }
+path.road-casing.sel { stroke-width: 12px; }
+path.road.sel { stroke: var(--sel); stroke-width: 7px; stroke-opacity: 1; }
+path.pin { stroke: var(--ink); fill: var(--card); }
+path.pin.sel { stroke: var(--sel); fill: var(--sel); stroke-width: 4px; }
+.hide-road-labels .road-lbl, .hide-pin-labels .pin-lbl { display: none; }

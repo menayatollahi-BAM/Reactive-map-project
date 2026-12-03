@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What's in a Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <h1 id="heading">What's in a Name</h1>
+    <p>Tap a road or dot to learn the story behind the name.</p>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search names…" autocomplete="off" aria-label="Search names">
+    </div>
+  </header>
+  <nav class="chips" id="chips" aria-label="Stories"></nav>
+
+  <main id="map" aria-label="Map"></main>
+
+  <section class="sheet" id="sheet" role="dialog" aria-labelledby="sheet-title" aria-hidden="true">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="kind" id="sheet-kind"></div>
+    <h2 id="sheet-title"></h2>
+    <p id="sheet-story"></p>
+    <p class="why" id="sheet-why"></p>
+    <ul class="sources" id="sheet-sources"></ul>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

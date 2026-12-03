@@ -10,8 +10,10 @@ Each card has:
 - **Sources**: at least one link
 
 ## Current state
-- `prototype/calgary-names.html` is the first proof of concept: a single HTML file with a **hand-drawn SVG map** (not real streets), 10 entries, a bottom-sheet card, and a row of chips. It was built where external map tiles couldn't load, so the geography is approximate. Use it as a reference for the UX and tone, not as the code base.
-- `data/calgary.json` holds the same 10 entries pulled into data. `approxPath` / `location` are rough `[lat, lon]` placeholders taken from the sketch. Replace them with real geometry.
+- **App (milestone 1)**: Vite + vanilla JS + Leaflet in `index.html` / `src/`. It loads `data/<city>.json` (`?city=`, default `calgary`) plus an optional `data/<city>.geojson`, and draws roads and points on OSM tiles. Tapping opens the bottom-sheet card and highlights the feature. Chips, search and `#id` deep links are in. `npm run build` produces a static `dist/` (relative base; `data/` is copied in).
+- **Road geometry**: `scripts/fetch-geometry.mjs` (`npm run fetch-geometry -- calgary`) queries Overpass once and writes `data/calgary.geojson`. **It hasn't been generated yet** because Overpass couldn't be reached from the build session. Until it is, roads fall back to the rough `approxPath`.
+- **Points**: `location` values are real coordinates, checked against OSM tiles (Confluence Historic Site / Fort Calgary, the Bow–Elbow confluence, the centre of Nose Hill Park, and 8 Avenue SW between 1 and 2 Street).
+- `prototype/calgary-names.html` is the first proof of concept (a hand-drawn SVG map). Use it as a reference for UX and tone.
 
 ## Next build (first milestone)
 1. Scaffold a small web app (suggested: Vite + vanilla JS or React, **Leaflet** + OpenStreetMap tiles). Keep it static-hostable (GitHub Pages / Netlify).

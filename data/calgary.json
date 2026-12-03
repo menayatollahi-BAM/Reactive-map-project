@@ -216,8 +216,8 @@
       "kind": "City name",
       "type": "point",
       "location": [
-        51.046,
-        -114.045
+        51.0453,
+        -114.0453
       ],
       "story": "In 1876, Inspector Brisebois named the new police post “Fort Brisebois” after himself without asking his superiors. Colonel Macleod suggested “Calgary” instead, after Calgary Bay on Scotland's Isle of Mull. It was sold to Ottawa as Gaelic for “clear running water”. Today it's generally understood to mean “bay farm”.",
       "whyItMatters": "The city's name came from an office squabble, and the official translation was wrong.",
@@ -231,8 +231,8 @@
       "kind": "Indigenous name",
       "type": "point",
       "location": [
-        51.035,
-        -114.04
+        51.0453,
+        -114.0416
       ],
       "story": "The Blackfoot name for this place means “elbow”. It refers to where the Elbow River bends to meet the Bow. In Stoney Nakoda, Tsuut'ina and Cree, the names for the area also mean “elbow”.",
       "whyItMatters": "Several languages, one observation: this place is defined by a river bend.",
@@ -246,8 +246,8 @@
       "kind": "Park",
       "type": "point",
       "location": [
-        51.115,
-        -114.11
+        51.1136,
+        -114.1111
       ],
       "story": "No one is sure where the name came from. One legend says a guide told an explorer it looked like his chief's nose. Other people just say it looks like a nose from certain angles. In the 1970s, residents fought to save it from housing development.",
       "whyItMatters": "Sometimes the honest answer to “why is it called that?” is “we don't really know.”",
@@ -261,8 +261,8 @@
       "kind": "Street",
       "type": "point",
       "location": [
-        51.046,
-        -114.068
+        51.0457,
+        -114.0665
       ],
       "story": "Named for Sir George Stephen, the businessman behind the Canadian Pacific Railway. The railway's arrival in 1883 is what turned a police fort into a city.",
       "whyItMatters": "Downtown's main walking street honours the money behind the railway.",
