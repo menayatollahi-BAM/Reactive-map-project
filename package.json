@@ -1,0 +1,14 @@
+{
+  "name": "reactive-map-project",
+  "private": true,
+  "description": "An interactive map that tells you why places are called what they're called.",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "roads": "node scripts/build-roads.mjs calgary",
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "leaflet": "1.9.4"
+  }
+}
