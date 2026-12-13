@@ -9,16 +9,19 @@ Each card has:
 - **Why it matters**: one reflective line (the "philosophy" angle)
 - **Sources**: at least one link
 
-## Current state
-- `prototype/calgary-names.html` is the first proof of concept: a single HTML file with a **hand-drawn SVG map** (not real streets), 10 entries, a bottom-sheet card, and a row of chips. It was built where external map tiles couldn't load, so the geography is approximate. Use it as a reference for the UX and tone, not as the code base.
-- `data/calgary.json` holds the same 10 entries pulled into data. `approxPath` / `location` are rough `[lat, lon]` placeholders taken from the sketch. Replace them with real geometry.
+## Current state (beta, Dec 2026)
+- The beta app is `index.html` + `app/app.js` + `app/style.css`: Leaflet 1.9.4 from unpkg (pinned, with SRI) on CARTO light/dark tiles, no build step, static-hostable.
+- Stories: `data/calgary.json` (13 entries: downtown points with real coordinates, main roads). Points use `location`; roads use `osmName` and keep `approxPath` as a fallback.
+- Road shapes: `scripts/build-roads.mjs` fetches them once from Overpass into `data/calgary-roads.geojson`. If that file is missing, the app draws `approxPath` as dashed lines and says so in the card. The publish workflow fetches the file when it is missing.
+- UX: chips grouped Downtown / Main roads / More, bottom-sheet card (kind, title, story, why it matters, sources), Share (native share or copy link), Next story, `#id` links, About sheet with the Beta note.
+- Tests: `npm test` checks the content rules, the road builder and the app in jsdom.
+- Publishing: `.github/workflows/pages.yml` deploys to GitHub Pages on push to `main` (Pages source must be set to GitHub Actions once).
+- `prototype/calgary-names.html` is the original hand-drawn proof of concept, kept for reference.
 
-## Next build (first milestone)
-1. Scaffold a small web app (suggested: Vite + vanilla JS or React, **Leaflet** + OpenStreetMap tiles). Keep it static-hostable (GitHub Pages / Netlify).
-2. Load stories from `data/<city>.json`, with one file per city.
-3. Draw roads with their **real shapes**. Fetch geometry once with the Overpass API by `osmName` and save it as GeoJSON (for example, `data/calgary.geojson`). Don't call Overpass at runtime. Points use real coordinates.
-4. Tapping a road or point opens the bottom-sheet card (match the prototype: mobile-first, title, story, italic "why it matters" line, source link). Highlight the selected feature.
-5. Add search/chips to jump to an entry, and use a URL hash (`#barlow`) so a single story can be linked.
+## Next steps
+1. Save `data/calgary-roads.geojson` in the repo once it has been fetched, so publishing doesn't depend on Overpass.
+2. More downtown and neighbourhood stories (each with a source).
+3. "Stories near me" using geolocation.
 
 ## Later ideas (not yet scheduled)
 - "Stories near me" using geolocation
@@ -37,6 +40,8 @@ Each card has:
   "city": "Calgary",
   "region": "Alberta, Canada",
   "center": [51.045, -114.07],
+  "bbox": [south, west, north, east],
+  "start": { "center": [lat, lon], "zoom": 14 },
   "entries": [
     {
       "id": "barlow",
@@ -46,6 +51,7 @@ Each card has:
       "osmName": "Barlow Trail",
       "approxPath": [[lat, lon], ...],
       "location": [lat, lon],
+      "area": "downtown (optional, groups the chips)",
       "story": "...",
       "whyItMatters": "...",
       "sources": ["https://..."]
@@ -53,4 +59,4 @@ Each card has:
   ]
 }
 ```
-Roads use `osmName` and `approxPath`. Points use `location`.
+Roads use `osmName` and `approxPath` (fallback line). Points use `location` (real coordinates). `bbox` limits the Overpass road search; `start` is the first view.

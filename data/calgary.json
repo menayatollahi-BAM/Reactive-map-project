@@ -5,35 +5,159 @@
     51.045,
     -114.07
   ],
+  "bbox": [
+    50.84,
+    -114.32,
+    51.22,
+    -113.85
+  ],
   "entries": [
     {
-      "id": "barlow",
-      "title": "Barlow Trail",
+      "id": "stephen",
+      "title": "Stephen Avenue",
+      "kind": "Street",
+      "type": "point",
+      "location": [
+        51.0459,
+        -114.0668
+      ],
+      "story": "Named for Sir George Stephen, the businessman behind the Canadian Pacific Railway. The railway's arrival in 1883 is what turned a police fort into a city.",
+      "whyItMatters": "Downtown's main walking street honours the money behind the railway.",
+      "sources": [
+        "https://calgaryguardian.com/?p=3888"
+      ],
+      "area": "downtown"
+    },
+    {
+      "id": "princes-island",
+      "title": "Prince's Island Park",
+      "kind": "Park",
+      "type": "point",
+      "area": "downtown",
+      "location": [
+        51.0556,
+        -114.0703
+      ],
+      "story": "Named for Peter Anthony Prince, who founded the Eau Claire lumber mill on the river bank next to it. The Prince family gave the island to the city in 1947.",
+      "whyItMatters": "Downtown's favourite park began as part of a sawmill's riverfront.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Prince%27s_Island_Park_(Calgary)"
+      ]
+    },
+    {
+      "id": "eau-claire",
+      "title": "Eau Claire",
+      "kind": "Neighbourhood",
+      "type": "point",
+      "area": "downtown",
+      "location": [
+        51.0531,
+        -114.0714
+      ],
+      "story": "Named for the Eau Claire Lumber Company, a sawmill moved here from Eau Claire, Wisconsin, and staffed mostly by Norwegian mill workers. The mill site on the Bow River was chosen in 1886 for its easy access to timber.",
+      "whyItMatters": "A downtown neighbourhood carries the name of a town in Wisconsin, by way of a sawmill.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Eau_Claire,_Calgary"
+      ]
+    },
+    {
+      "id": "calgary",
+      "title": "Why “Calgary”?",
+      "kind": "City name",
+      "type": "point",
+      "location": [
+        51.0454,
+        -114.0455
+      ],
+      "story": "In 1876, Inspector Brisebois named the new police post “Fort Brisebois” after himself without asking his superiors. Colonel Macleod suggested “Calgary” instead, after Calgary Bay on Scotland's Isle of Mull. It was sold to Ottawa as Gaelic for “clear running water”. Today it's generally understood to mean “bay farm”.",
+      "whyItMatters": "The city's name came from an office squabble, and the official translation was wrong.",
+      "sources": [
+        "https://www.cbc.ca/lite/story/1.3345967"
+      ],
+      "area": "downtown"
+    },
+    {
+      "id": "mohkinstsis",
+      "title": "Mohkínstsis",
+      "kind": "Indigenous name",
+      "type": "point",
+      "location": [
+        51.0452,
+        -114.0413
+      ],
+      "story": "The Blackfoot name for this place means “elbow”. It refers to where the Elbow River bends to meet the Bow. In Stoney Nakoda, Tsuut'ina and Cree, the names for the area also mean “elbow”.",
+      "whyItMatters": "Several languages, one observation: this place is defined by a river bend.",
+      "sources": [
+        "https://calgaryunitedway.org/blog/the-indigenous-landscape-of-calgary-and-area/"
+      ],
+      "area": "downtown"
+    },
+    {
+      "id": "memorial",
+      "title": "Memorial Drive",
+      "kind": "Road",
+      "type": "road",
+      "osmName": "Memorial Drive",
+      "approxPath": [
+        [
+          51.0585,
+          -114.13
+        ],
+        [
+          51.056,
+          -114.095
+        ],
+        [
+          51.0545,
+          -114.07
+        ],
+        [
+          51.052,
+          -114.045
+        ],
+        [
+          51.049,
+          -114.02
+        ],
+        [
+          51.049,
+          -113.99
+        ]
+      ],
+      "story": "It used to be Sunnyside Boulevard. Starting on May 11, 1922, Calgarians planted a tree along it for each soldier who died in the First World War, so families with no grave to visit had a place to remember. By 1928 there were 3,278 trees, and the road later took the name Memorial Drive.",
+      "whyItMatters": "The trees are the memorial. The road is named after them.",
+      "sources": [
+        "https://www.calgary.ca/csps/parks/history/memorial-drive-trees.html"
+      ]
+    },
+    {
+      "id": "macleod",
+      "title": "Macleod Trail",
       "kind": "Road",
       "type": "road",
       "approxPath": [
         [
-          51.18,
-          -113.995
+          51.047,
+          -114.062
         ],
         [
-          51.12,
-          -113.995
+          51,
+          -114.065
         ],
         [
-          51.06,
-          -113.99
+          50.95,
+          -114.07
         ],
         [
-          51.035,
-          -113.985
+          50.88,
+          -114.07
         ]
       ],
-      "osmName": "Barlow Trail",
-      "story": "Named for Noel Barlow, a Carseland man who served as the ground crewman to Douglas Bader, the famous RAF fighter ace of the Second World War. The road roughly follows the Fifth Meridian of the Dominion Land Survey, and for decades it was the main way to reach the airport.",
-      "whyItMatters": "A major road named not for a general or a mayor, but for the person who kept someone else's plane flying.",
+      "osmName": "Macleod Trail",
+      "story": "Named for its old destination, Fort Macleod, which was named for Lt.-Col. James Macleod of the North-West Mounted Police. The Blackfoot called him “Bull's Head”, after the buffalo head he hung over his door.",
+      "whyItMatters": "Roads used to be named for where they went. This one quietly records a 19th-century route south.",
       "sources": [
-        "https://en.wikipedia.org/wiki/Barlow_Trail"
+        "https://en.wikipedia.org/wiki/James_Macleod"
       ]
     },
     {
@@ -125,36 +249,6 @@
       ]
     },
     {
-      "id": "macleod",
-      "title": "Macleod Trail",
-      "kind": "Road",
-      "type": "road",
-      "approxPath": [
-        [
-          51.047,
-          -114.062
-        ],
-        [
-          51,
-          -114.065
-        ],
-        [
-          50.95,
-          -114.07
-        ],
-        [
-          50.88,
-          -114.07
-        ]
-      ],
-      "osmName": "Macleod Trail",
-      "story": "Named for its old destination, Fort Macleod, which was named for Lt.-Col. James Macleod of the North-West Mounted Police. The Blackfoot called him “Bull's Head”, after the buffalo head he hung over his door.",
-      "whyItMatters": "Roads used to be named for where they went. This one quietly records a 19th-century route south.",
-      "sources": [
-        "https://en.wikipedia.org/wiki/James_Macleod"
-      ]
-    },
-    {
       "id": "shaganappi",
       "title": "Shaganappi",
       "kind": "Road & neighbourhood",
@@ -178,6 +272,36 @@
       "whyItMatters": "An ordinary everyday object of the prairies (a strip of leather) became a place name.",
       "sources": [
         "https://en.wikipedia.org/wiki/Shaganappi_Trail"
+      ]
+    },
+    {
+      "id": "barlow",
+      "title": "Barlow Trail",
+      "kind": "Road",
+      "type": "road",
+      "approxPath": [
+        [
+          51.18,
+          -113.995
+        ],
+        [
+          51.12,
+          -113.995
+        ],
+        [
+          51.06,
+          -113.99
+        ],
+        [
+          51.035,
+          -113.985
+        ]
+      ],
+      "osmName": "Barlow Trail",
+      "story": "Named for Noel Barlow, a Carseland man who served as the ground crewman to Douglas Bader, the famous RAF fighter ace of the Second World War. The road roughly follows the Fifth Meridian of the Dominion Land Survey, and for decades it was the main way to reach the airport.",
+      "whyItMatters": "A major road named not for a general or a mayor, but for the person who kept someone else's plane flying.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Barlow_Trail"
       ]
     },
     {
@@ -211,64 +335,26 @@
       ]
     },
     {
-      "id": "calgary",
-      "title": "Why “Calgary”?",
-      "kind": "City name",
-      "type": "point",
-      "location": [
-        51.046,
-        -114.045
-      ],
-      "story": "In 1876, Inspector Brisebois named the new police post “Fort Brisebois” after himself without asking his superiors. Colonel Macleod suggested “Calgary” instead, after Calgary Bay on Scotland's Isle of Mull. It was sold to Ottawa as Gaelic for “clear running water”. Today it's generally understood to mean “bay farm”.",
-      "whyItMatters": "The city's name came from an office squabble, and the official translation was wrong.",
-      "sources": [
-        "https://www.cbc.ca/lite/story/1.3345967"
-      ]
-    },
-    {
-      "id": "mohkinstsis",
-      "title": "Mohkínstsis",
-      "kind": "Indigenous name",
-      "type": "point",
-      "location": [
-        51.035,
-        -114.04
-      ],
-      "story": "The Blackfoot name for this place means “elbow”. It refers to where the Elbow River bends to meet the Bow. In Stoney Nakoda, Tsuut'ina and Cree, the names for the area also mean “elbow”.",
-      "whyItMatters": "Several languages, one observation: this place is defined by a river bend.",
-      "sources": [
-        "https://calgaryunitedway.org/blog/the-indigenous-landscape-of-calgary-and-area/"
-      ]
-    },
-    {
       "id": "nosehill",
       "title": "Nose Hill",
       "kind": "Park",
       "type": "point",
       "location": [
-        51.115,
-        -114.11
+        51.117,
+        -114.117
       ],
       "story": "No one is sure where the name came from. One legend says a guide told an explorer it looked like his chief's nose. Other people just say it looks like a nose from certain angles. In the 1970s, residents fought to save it from housing development.",
       "whyItMatters": "Sometimes the honest answer to “why is it called that?” is “we don't really know.”",
       "sources": [
         "https://en.wikipedia.org/wiki/Nose_Hill_Park"
       ]
-    },
-    {
-      "id": "stephen",
-      "title": "Stephen Avenue",
-      "kind": "Street",
-      "type": "point",
-      "location": [
-        51.046,
-        -114.068
-      ],
-      "story": "Named for Sir George Stephen, the businessman behind the Canadian Pacific Railway. The railway's arrival in 1883 is what turned a police fort into a city.",
-      "whyItMatters": "Downtown's main walking street honours the money behind the railway.",
-      "sources": [
-        "https://calgaryguardian.com/?p=3888"
-      ]
     }
-  ]
+  ],
+  "start": {
+    "center": [
+      51.048,
+      -114.066
+    ],
+    "zoom": 14
+  }
 }

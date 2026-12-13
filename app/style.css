@@ -1,0 +1,57 @@
+:root{--bg:#f4efe6;--ink:#2a2420;--muted:#6f645a;--road:#c2562f;--road2:#d9a441;--card:#fffaf2;--line:#d8ccb9;--sel:#1f6f8b}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a18;--ink:#efe7da;--muted:#a89b8d;--road:#e0774c;--road2:#e3b45a;--card:#2a2623;--line:#3c3631;--sel:#5fb7d6}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+
+.top{padding:calc(10px + env(safe-area-inset-top)) 14px 0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.titlebar{display:flex;align-items:center;gap:10px}
+.top h1{font-size:21px;line-height:1.15;flex:1}
+.beta{font:600 11px Inter,sans-serif;vertical-align:middle;background:var(--road2);color:#2a2420;border-radius:999px;padding:2px 8px;margin-left:4px}
+.hint{margin:4px 0 0;color:var(--muted);font-size:14px}
+.icon{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font:600 18px Fraunces,Georgia,serif;cursor:pointer}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--road);border-color:var(--road);color:#fff}
+.chips .sep{flex:none;align-self:center;font:600 12px Inter,sans-serif;color:var(--muted);padding:0 2px}
+
+#map{flex:1;min-height:0;background:var(--bg)}
+.leaflet-container{font:14px Inter,system-ui,sans-serif;background:var(--bg)}
+.leaflet-control-attribution{font-size:11px}
+.loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;z-index:5}
+.loading[hidden]{display:none}
+
+/* Place pins */
+.pin{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pin .dot{flex:none;width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--road);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pin .lbl{font:600 13px Inter,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);padding:1px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pin.on .dot{background:var(--sel);border-color:var(--sel);transform:scale(1.2)}
+.pin.on .lbl{background:var(--sel);color:#fff}
+.far .pin .lbl{display:none}
+.pin.on .lbl{display:inline}
+
+/* Story sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);padding:8px 18px calc(18px + env(safe-area-inset-bottom));max-height:65vh;overflow-y:auto;transform:translateY(0);transition:transform .22s ease}
+.sheet[hidden]{display:block;transform:translateY(105%);visibility:hidden}
+@media (min-width:720px){.sheet{left:auto;right:16px;bottom:16px;width:400px;border-radius:18px;border:1px solid var(--line)}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.close{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;color:var(--muted)}
+.kind{font:600 12px Inter,sans-serif;color:var(--road);margin-top:4px}
+.sheet h2{font-size:24px;line-height:1.15;margin:2px 44px 10px 0}
+.sheet p{margin:0 0 12px}
+.why{border-left:3px solid var(--road2);padding-left:10px;color:var(--muted);font-style:italic}
+.note{font-size:13px;color:var(--muted)}
+.sources{font-size:14px;margin-bottom:12px}
+.sources a{color:var(--road)}
+.small{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;flex:1;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--road);border-color:var(--road);color:#fff}
+.toast{min-height:1.2em;margin:8px 0 0!important;font-size:13px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
